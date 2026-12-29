@@ -2,8 +2,8 @@ import "../load-env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
-// Тимчасові демонстраційні дані. Тексти, ціни й зображення з макета з'являться
-// в задачах 02, 03 і 08; файлів за цими шляхами ще немає.
+// Приклади Product із docs/DESIGN.md.
+// Event тимчасові: приклади з макета з'являться в задачі 08, файлів зображень ще немає.
 // Сталі id не дають повторному запуску створити дублікати.
 const products = [
   {
@@ -12,18 +12,18 @@ const products = [
     description: "A short, intense shot with a caramel finish.",
     price: 250,
     volumeMl: 40,
-    imagePath: "/images/products/espresso.jpg",
-    imageAlt: "Espresso in a small cup",
+    imagePath: "/images/products/cup-white.webp",
+    imageAlt: "White paper cup with a black lid",
     displayOrder: 1,
   },
   {
-    id: "demo-product-cappuccino",
-    name: "Cappuccino",
-    description: "Espresso with steamed milk and thick foam.",
-    price: 400,
-    volumeMl: 250,
-    imagePath: "/images/products/cappuccino.jpg",
-    imageAlt: "Cappuccino with milk foam",
+    id: "demo-product-americano",
+    name: "Americano",
+    description: "Espresso with hot water, smooth and light.",
+    price: 325,
+    volumeMl: 330,
+    imagePath: "/images/products/cup-brown.webp",
+    imageAlt: "Brown paper cup with a black lid",
     displayOrder: 2,
   },
   {
@@ -32,9 +32,19 @@ const products = [
     description: "Mild espresso with plenty of steamed milk.",
     price: 450,
     volumeMl: 350,
-    imagePath: "/images/products/latte.jpg",
-    imageAlt: "Latte in a tall glass",
+    imagePath: "/images/products/cup-kraft.webp",
+    imageAlt: "Kraft paper cup with a white lid",
     displayOrder: 3,
+  },
+  {
+    id: "demo-product-cappuccino",
+    name: "Cappuccino",
+    description: "Espresso with steamed milk and thick foam.",
+    price: 400,
+    volumeMl: 250,
+    imagePath: "/images/products/cup-cream.webp",
+    imageAlt: "Cream paper cup with a black lid",
+    displayOrder: 4,
   },
 ];
 

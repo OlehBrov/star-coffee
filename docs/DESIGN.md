@@ -233,10 +233,10 @@
 
 | Порядок | Назва | Опис | Ціна | Об'єм | Зображення |
 |---|---|---|---|---|---|
-| 1 | Espresso | A short, intense shot with a caramel finish. | $2.50 (250) | 40 ml | `products/cup-white.jpg` |
-| 2 | Americano | Espresso with hot water, smooth and light. | $3.25 (325) | 330 ml | `products/cup-brown.jpg` |
-| 3 | Latte | Mild espresso with plenty of steamed milk. | $4.50 (450) | 350 ml | `products/cup-kraft.jpg` |
-| 4 | Cappuccino | Espresso with steamed milk and thick foam. | $4.00 (400) | 250 ml | `products/cup-cream.jpg` |
+| 1 | Espresso | A short, intense shot with a caramel finish. | $2.50 (250) | 40 ml | `products/cup-white.webp` |
+| 2 | Americano | Espresso with hot water, smooth and light. | $3.25 (325) | 330 ml | `products/cup-brown.webp` |
+| 3 | Latte | Mild espresso with plenty of steamed milk. | $4.50 (450) | 350 ml | `products/cup-kraft.webp` |
+| 4 | Cappuccino | Espresso with steamed milk and thick foam. | $4.00 (400) | 250 ml | `products/cup-cream.webp` |
 
 ### Приклади Event
 
@@ -288,4 +288,4 @@
 | Event 5 | `events/choose-us.jpg` | чашка на темному дерев'яному столі | [D4cnoNz25Qg](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-wooden-table-D4cnoNz25Qg) | Mohammad Dadkhah |
 | Contacts | `contacts/building.jpg` | цегляний фасад із гірляндами | [f6EPF5sqGfc](https://unsplash.com/photos/strings-of-lights-hang-in-front-of-brick-building-f6EPF5sqGfc) | Alexandr Popadin |
 
-У макеті стакани в hero і картках вирізані, без фону. У підібраних фото фон є, його вирізаємо. Фото Event у макеті темні, тож підібрані світліші треба затемнити, щоб білий текст читався. Іконки Instagram, телефону й стрілок малюємо як SVG у коді.
+У макеті стакани в hero і картках вирізані, без фону. У підібраних фото фон є, його вирізаємо. Стакани Product уже вирізано: поруч із кожним оригіналом `products/cup-*.jpg` лежить `cup-*.webp` з прозорим фоном, саме його показує картка. Фото Event у макеті темні, тож підібрані світліші треба затемнити, щоб білий текст читався. Іконки Instagram, телефону й стрілок малюємо як SVG у коді.

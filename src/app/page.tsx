@@ -1,4 +1,5 @@
 import { getEvents, getProducts } from "@/catalog";
+import { Products } from "@/sections/products";
 
 export default async function Page() {
   const [products, events] = await Promise.all([getProducts(), getEvents()]);
@@ -7,12 +8,7 @@ export default async function Page() {
     <main>
       <h1>Star Coffee</h1>
 
-      <h2 id="products">Products</h2>
-      <ul aria-labelledby="products">
-        {products.map((product) => (
-          <li key={product.id}>{product.name}</li>
-        ))}
-      </ul>
+      <Products products={products} />
 
       <h2 id="events">Events</h2>
       <ul aria-labelledby="events">

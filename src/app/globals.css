@@ -1,1 +1,41 @@
 @import "tailwindcss";
+
+/* Єдине місце з hex. Значення й призначення: docs/DESIGN.md. */
+@theme {
+  /* Вимикає стандартну палітру Tailwind: лишаються тільки кольори проєкту. */
+  --color-*: initial;
+
+  --color-coffee-200: #f0c4ae;
+  --color-coffee-300: #e39a78;
+  --color-coffee-400: #d0704c;
+  --color-coffee-500: #b25535;
+  --color-coffee-600: #8f4229;
+  --color-coffee-700: #6b2f1c;
+  --color-coffee-900: #3d1b10;
+
+  --color-ink-900: #121517;
+  --color-ink-950: #0b0c0d;
+  --color-white: #ffffff;
+  --color-gray-50: #fbfbfb;
+  --color-gray-100: #e5e5e5;
+  --color-gray-200: #d9d9d9;
+  --color-gray-400: #bbb3b3;
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), sans-serif;
+}
+
+/* Рамка, що майже зникає посередині. Градієнт під прозорою рамкою зберігає заокруглення. */
+@utility frame-fading {
+  border: 1.4px solid transparent;
+  background:
+    linear-gradient(var(--color-ink-900), var(--color-ink-900)) padding-box,
+    linear-gradient(
+        160deg,
+        var(--color-gray-200),
+        --alpha(var(--color-gray-200) / 8%) 50%,
+        var(--color-gray-200)
+      )
+      border-box;
+}
