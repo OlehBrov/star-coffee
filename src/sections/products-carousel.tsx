@@ -1,0 +1,96 @@
+"use client";
+
+import { useEffect, useRef, useState, type ReactNode } from "react";
+
+/** Список карток Product, який гортається свайпом, кнопками й з клавіатури. Картки рендерить сервер. */
+export function ProductsCarousel({ children }: { children: ReactNode }) {
+  const listRef = useRef<HTMLUListElement>(null);
+  // До першого виміру вважаємо, що гортати нічого.
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(true);
+
+  function updateEdges() {
+    const list = listRef.current;
+    if (!list) return;
+    // Допуск 1 px: за масштабу сторінки scrollLeft буває дробовим.
+    setAtStart(list.scrollLeft <= 1);
+    setAtEnd(list.scrollLeft + list.clientWidth >= list.scrollWidth - 1);
+  }
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    // Перший виклик надходить одразу після observe.
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, []);
+
+  /** Зсуває список на одну картку. Плавність задає CSS, тож вона зважає на системне налаштування. */
+  function move(direction: -1 | 1) {
+    const list = listRef.current;
+    const [first, second] = list?.children ?? [];
+    if (!list || !first || !second) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    list.scrollBy({ left: direction * step });
+  }
+
+  const everythingFits = atStart && atEnd;
+
+  return (
+    <div className="mt-10 flex items-center gap-6 lg:mt-[63px] lg:gap-[54px]">
+      {/* На 1512 px видно рівно три картки, на 428 px одну й край сусідньої. */}
+      <ul
+        ref={listRef}
+        aria-labelledby="products-heading"
+        onScroll={updateEdges}
+        className="-ml-6 flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-6 gap-9 overflow-x-auto px-6 [scrollbar-width:none] *:snap-start motion-safe:scroll-smooth max-sm:max-w-[281px] lg:-ml-1.5 lg:max-w-[939px] lg:scroll-px-0 lg:gap-[54px] lg:px-0"
+      >
+        {children}
+      </ul>
+
+      {/* invisible, а не hidden: місце збережене, тож поява кнопок не зсуває картки. */}
+      <div
+        className={`flex shrink-0 flex-col gap-4 lg:flex-row lg:gap-5 ${everythingFits ? "invisible" : ""}`}
+      >
+        <ArrowButton label="Previous Products" unavailable={atStart} onClick={() => move(-1)}>
+          <path d="M20 12H4m7-7-7 7 7 7" />
+        </ArrowButton>
+        <ArrowButton label="Next Products" unavailable={atEnd} onClick={() => move(1)}>
+          <path d="M4 12h16m-7-7 7 7-7 7" />
+        </ArrowButton>
+      </div>
+    </div>
+  );
+}
+
+function ArrowButton({
+  label,
+  unavailable,
+  onClick,
+  children,
+}: {
+  label: string;
+  unavailable: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    // aria-disabled замість disabled: фокус не губиться, коли список дійшов до краю.
+    <button
+      type="button"
+      aria-label={label}
+      aria-disabled={unavailable}
+      onClick={unavailable ? undefined : onClick}
+      className="flex size-14 items-center justify-center rounded-[14px] border-[1.5px] border-coffee-500 text-coffee-300 not-aria-disabled:hover:border-coffee-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coffee-300 aria-disabled:cursor-not-allowed aria-disabled:border-coffee-700 aria-disabled:text-coffee-600 lg:size-[84px] lg:rounded-[20px]"
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-6 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round] lg:size-9"
+      >
+        {children}
+      </svg>
+    </button>
+  );
+}

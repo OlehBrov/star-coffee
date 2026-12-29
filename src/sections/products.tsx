@@ -1,5 +1,6 @@
 import type { Product } from "@/catalog";
 import { ProductCard } from "./product-card";
+import { ProductsCarousel } from "./products-carousel";
 
 export function Products({ products }: { products: Product[] }) {
   return (
@@ -23,15 +24,11 @@ export function Products({ products }: { products: Product[] }) {
         </p>
       </div>
 
-      {/* На 1512 px видно рівно три картки, решта прокручується всередині списку. */}
-      <ul
-        aria-labelledby="products-heading"
-        className="-mx-6 mt-10 flex lg:max-w-[939px] scroll-px-6 [scrollbar-width:thin] gap-9 overflow-x-auto px-6 pb-4 [scrollbar-color:var(--color-coffee-500)_transparent] lg:mx-0 lg:mt-[63px] lg:-ml-1.5 lg:scroll-px-0 lg:gap-[54px] lg:px-0"
-      >
+      <ProductsCarousel>
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}
-      </ul>
+      </ProductsCarousel>
     </section>
   );
 }
