@@ -5,7 +5,7 @@ import { Waves } from "@/ui/waves";
 
 export function WeMake() {
   return (
-    <section aria-labelledby="we-make-heading" className="relative isolate">
+    <section id="we-make" aria-labelledby="we-make-heading" className="relative isolate">
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-[150px] right-[10%] size-[250px] rounded-full bg-coffee-900 blur-[100px] lg:top-[200px] lg:size-[400px]" />
         <Waves className="top-[120px] left-0 h-[140px] w-full opacity-60 mask-r-from-80% lg:top-[300px] lg:h-[300px] lg:w-[51%] xl:w-[60%]" />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowIcon, arrowFrame } from "@/ui/arrow";
 
 /** Список карток Product, який гортається свайпом, кнопками й з клавіатури. Картки рендерить сервер. */
 export function ProductsCarousel({ children }: { children: ReactNode }) {
@@ -102,15 +103,9 @@ function ArrowButton({
       aria-label={label}
       aria-disabled={unavailable}
       onClick={unavailable ? undefined : onClick}
-      className="flex size-14 items-center justify-center rounded-[14px] border-[1.5px] border-coffee-500 text-coffee-300 not-aria-disabled:hover:border-coffee-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coffee-300 aria-disabled:cursor-not-allowed aria-disabled:border-coffee-700 aria-disabled:text-coffee-600 lg:size-[84px] lg:rounded-[20px]"
+      className={`${arrowFrame} not-aria-disabled:hover:border-coffee-400 aria-disabled:cursor-not-allowed aria-disabled:border-coffee-700 aria-disabled:text-coffee-600`}
     >
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 24 24"
-        className="size-6 fill-none stroke-current stroke-[1.8] [stroke-linecap:round] [stroke-linejoin:round] lg:size-9"
-      >
-        {children}
-      </svg>
+      <ArrowIcon>{children}</ArrowIcon>
     </button>
   );
 }
