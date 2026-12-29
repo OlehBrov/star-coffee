@@ -29,7 +29,17 @@
 
 Орієнтир контрасту: щонайменше 4.5 для звичайного тексту і 3 для великого. Тому `coffee-500` на темному фоні придатний лише для великого тексту, а для дрібного беремо `coffee-300`.
 
-Нейтральні кольори з макета: фон `#121517`, текст `#FFFFFF`, світло-сірий `#D9D9D9`.
+Нейтральні кольори з макета (назви токенів є пропозицією):
+
+| Токен | Hex | Призначення |
+|---|---|---|
+| `ink-900` | `#121517` | фон, текст на світлій картці |
+| `ink-950` | `#0B0C0D` | фон footer |
+| `white` | `#FFFFFF` | основний текст |
+| `gray-200` | `#D9D9D9` | описи, рамки (у макеті рамки `#DADADA`, різниці не видно) |
+| `gray-400` | `#BBB3B3` | текст footer |
+| `gray-100` | `#E5E5E5` | середина градієнта картки переваг |
+| `gray-50` | `#FBFBFB` | кінець градієнта картки переваг |
 
 ## Бренд
 
@@ -107,7 +117,7 @@
 | | значок «45%», поверх стакана справа вгорі | 1073, 105 | 258 × 258, повернутий |
 | Переваги | світла картка, радіус 46 | 247, 886 | 1029 × 372 |
 | | три колонки: зображення, назва, опис | центри 415 / 751 / 1093 | зображення y 927–940, назва y 1100, опис y 1156 |
-| | коло `coffee` під зображенням | 342 / 678 / 1021, 940 | 148 × 148 |
+| | кавове коло під зображенням | 342 / 678 / 1021, 940 | 148 × 148 |
 | | значок «WE HAVE», лівий верхній кут картки | 161, 798 | 202 × 202 |
 | We make delicious | фото ліворуч, підкладка зсунута вліво й униз | 137, 1393 | 465 × 684, підкладка починається з x 92 |
 | | значок «WE HAVE» на правому верхньому куті фото | 395, 1358 | 245 × 245 |
@@ -134,7 +144,7 @@
 | | «вгору» / Instagram | 1292, 4711 / 1330, 4924 | 84 × 84 / 46 × 46 |
 
 Усередині картки Product (від її верхнього лівого кута): коло 186 на y 54, стакан від y 11, назва y 271, опис y 327, ціна й об'єм y 400–413, кнопка 186 × 54 на y 467. Вміст відцентровано, ціна ліворуч, об'єм праворуч.
-Усередині картки Event: назва зліва вгорі (27, 44), «More» 168 × 75 на (27, 158).
+Усередині картки Event: назва зліва вгорі (27, 44), «More» 168 × 75 на (27, 158). Рамки немає, фото займає всю картку.
 
 ### Розташування: 428 px
 
@@ -165,18 +175,21 @@
 | Contacts | спершу фото праворуч, значок ліворуч | 227, 3666 / 62, 3727 | 160 × 235 / 112 × 112 |
 | | заголовок / опис | 25, 3961 / 28, 4103 | 219 × 106 / 320 × 69 |
 | | Instagram / телефон, текст з x 75 | 28, 4200 / 30, 4257 | 38 × 38 / 29 × 29 |
-| Footer | підкладка | 0, 4351 | 428 × 368 |
+| Footer | підкладка | 0, 4351 | 428 × 368, на 6 px виходить за фрейм |
 | | логотип / «вгору» | 25, 4385 / 350, 4372 | «вгору» 53 × 53 |
 | | колонки: три в першому ряду, дві в другому, крок рядка 26 | 25 / 154 / 315, 4461; 25 / 154, 4560 | |
 | | телефон / Instagram | 25, 4672 / 372, 4666 | Instagram 32 × 32 |
+
+Усередині картки Product: коло 121 на y 38, стакан від y 11, назва y 179, опис y 216, ціна й об'єм y 264–273, кнопка 123 × 36 на y 308.
+Усередині картки Event: назва (15, 25), «More» 95 × 42 на (15, 90).
 
 ### Форма й декор
 
 | Місце в макеті | Що робимо |
 |---|---|
 | Основні кнопки | градієнт `coffee-500` → `coffee-700`, повне заокруглення |
-| «More» у hero | фон `#121517`, рамка 1 px, `#DADADA`, що згасає до прозорого |
-| Звичайна картка Product | рамка 1.4 px: `#DADADA`, у середині майже прозорий |
+| «More» у hero | фон `#121517`, рамка 1 px `#D9D9D9`, що згасає до прозорого |
+| Звичайна картка Product | рамка 1.4 px: `#D9D9D9`, у середині майже прозорий |
 | Виділена картка Product | рамка 1.5 px `coffee-500` |
 | Картка переваг | градієнт `#FFFFFF` → `#E5E5E5` → `#FBFBFB`, тінь |
 | Зубчасті значки, кола під зображеннями | `coffee-500` → `coffee-700`, текст білий |
@@ -253,10 +266,10 @@ Footer, 428 px: те саме, але Products (Cappuccino, Fast), Events (Buy, 
 | Available | `advantages/available.png` | 3D-монета, у макеті гаманець | [Coin](https://github.com/microsoft/fluentui-emoji/blob/main/assets/Coin/3D/coin_3d.png) | Microsoft |
 | We make delicious | `make/interior.jpg` | стійка біля вікна, чашка | [2c80smWge9Y](https://unsplash.com/photos/cup-filled-with-coffee-frother-on-saucer-2c80smWge9Y) | Kari Shea |
 | Cooking Process | `make/process.jpg` | еспресо стікає з холдера | [Y8Lb5wB7Ym0](https://unsplash.com/photos/fresh-espresso-pouring-from-machine-into-cup-Y8Lb5wB7Ym0) | Scott K |
-| Product 1 | `products/fast-white.jpg` | білий стакан із чорною кришкою | [n8YZ00cIcB8](https://unsplash.com/photos/coffee-cup-with-black-lid-n8YZ00cIcB8) | Mockup Graphics |
-| Product 2 | `products/fast-brown.jpg` | коричневий стакан із чорною кришкою | [P4JxJuVGX5A](https://unsplash.com/photos/brown-and-black-paper-cup-P4JxJuVGX5A) | Ceyda Çiftci |
-| Product 3 | `products/fast-kraft.jpg` | крафтовий стакан із білою кришкою | [3_HqNI5GAEo](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-table-3_HqNI5GAEo) | Glen Carrie |
-| Product 4 | `products/cappuccino.jpg` | кремовий стакан на бежевому | [c1jSLqPWjQ8](https://unsplash.com/photos/a-white-coffee-cup-with-a-black-lid-c1jSLqPWjQ8) | Clair |
+| Product 1 | `products/cup-white.jpg` | білий стакан із чорною кришкою | [n8YZ00cIcB8](https://unsplash.com/photos/coffee-cup-with-black-lid-n8YZ00cIcB8) | Mockup Graphics |
+| Product 2 | `products/cup-brown.jpg` | коричневий стакан із чорною кришкою | [P4JxJuVGX5A](https://unsplash.com/photos/brown-and-black-paper-cup-P4JxJuVGX5A) | Ceyda Çiftci |
+| Product 3 | `products/cup-kraft.jpg` | крафтовий стакан із білою кришкою | [3_HqNI5GAEo](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-table-3_HqNI5GAEo) | Glen Carrie |
+| Product 4 | `products/cup-cream.jpg` | кремовий стакан на бежевому | [c1jSLqPWjQ8](https://unsplash.com/photos/a-white-coffee-cup-with-a-black-lid-c1jSLqPWjQ8) | Clair |
 | Event 1 | `events/two-coffee.jpg` | дві чашки на дерев'яному столі | [r9YeELy5TK0](https://unsplash.com/photos/two-cups-of-coffee-with-saucer-on-table-r9YeELy5TK0) | Angela Bailey |
 | Event 2 | `events/kitchen-tour.jpg` | еспресо ллється в мірну склянку | [akovy1NynUA](https://unsplash.com/photos/espresso-being-poured-into-a-glass-beaker-akovy1NynUA) | User_Pascal |
 | Event 3 | `events/free-coffee.jpg` | кава ллється в темну чашку | [_cZE9aqThds](https://unsplash.com/photos/espresso-shot-pouring-into-a-dark-cup-creating-ripples-_cZE9aqThds) | Faris Ristiansyah |
@@ -264,4 +277,4 @@ Footer, 428 px: те саме, але Products (Cappuccino, Fast), Events (Buy, 
 | Event 5 | `events/choose-us.jpg` | чашка на темному дерев'яному столі | [D4cnoNz25Qg](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-wooden-table-D4cnoNz25Qg) | Mohammad Dadkhah |
 | Contacts | `contacts/building.jpg` | цегляний фасад із гірляндами | [f6EPF5sqGfc](https://unsplash.com/photos/strings-of-lights-hang-in-front-of-brick-building-f6EPF5sqGfc) | Alexandr Popadin |
 
-У макеті стакани в hero і картках вирізані, без фону. У підібраних фото фон є: його треба вирізати або обрізати фото за формою кола. Фото Event затемнюємо, щоб білий текст читався. Іконки Instagram, телефону й стрілок малюємо як SVG у коді.
+У макеті стакани в hero і картках вирізані, без фону. У підібраних фото фон є, спосіб показу вирішує користувач (задача 02, № 17). Фото Event у макеті темні, тож підібрані світліші треба затемнити, щоб білий текст читався. Іконки Instagram, телефону й стрілок малюємо як SVG у коді.
