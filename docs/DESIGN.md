@@ -29,7 +29,7 @@
 
 Орієнтир контрасту: щонайменше 4.5 для звичайного тексту і 3 для великого. Тому `coffee-500` на темному фоні придатний лише для великого тексту, а для дрібного беремо `coffee-300`.
 
-Нейтральні кольори з макета (назви токенів є пропозицією):
+Нейтральні кольори з макета і їхні токени:
 
 | Токен | Hex | Призначення |
 |---|---|---|
@@ -54,7 +54,7 @@
 
 ## Звірка з макетом
 
-Значення зчитано з Figma 2026-12-29. Координати `x, y` рахуються від лівого верхнього кута фрейма, розміри в px. Зелений градієнт макета тут уже замінено кавовими токенами. Розбіжності, які вирішує користувач, зібрано в [задачі 02](../.scratch/first-page/issues/02-mockup-reference.md); до рішення їх не вгадуємо.
+Значення зчитано з Figma 2026-12-29. Координати `x, y` рахуються від лівого верхнього кута фрейма, розміри в px. Зелений градієнт макета тут уже замінено кавовими токенами. Там, де виміри розходяться з розділом «Відмінності від макета», діє цей розділ.
 
 ### Загальне
 
@@ -190,7 +190,7 @@
 | Основні кнопки | градієнт `coffee-500` → `coffee-700`, повне заокруглення |
 | «More» у hero | фон `#121517`, рамка 1 px `#D9D9D9`, що згасає до прозорого |
 | Звичайна картка Product | рамка 1.4 px: `#D9D9D9`, у середині майже прозорий |
-| Виділена картка Product | рамка 1.5 px `coffee-500` |
+| Картка Product при наведенні й фокусі | рамка 1.5 px `coffee-500` |
 | Картка переваг | градієнт `#FFFFFF` → `#E5E5E5` → `#FBFBFB`, тінь |
 | Зубчасті значки, кола під зображеннями | `coffee-500` → `coffee-700`, текст білий |
 | Підкладки фото | `coffee-600` |
@@ -201,62 +201,73 @@
 
 ### Тексти
 
-«StarBucks» замінено на «Star Coffee», «new Starbucks coffee» на «new Star Coffee», щоб не було «Coffee coffee». Решту тексту, разом із помилками, передано дослівно.
+Остаточні тексти після рішень користувача (2026-12-29): мову макета виправлено, застарілі роки й згадки про знижку прибрано.
 
 | Місце | Текст |
 |---|---|
 | Навігація | Home, Select, Shop |
 | Hero: заголовок | New Cafe / by **Star Coffee** |
-| Hero: опис | Have time to buy the most harmonious drinks in the new Star Coffee and don't forget about the discount! |
+| Hero: опис | Take time to enjoy the most harmonious drinks at the new Star Coffee. |
 | Hero: кнопки | Select a coffee; More |
-| Hero: показники | 9k+ Premium Users; 2k+ Happy Customer; 28+ Awards Winning |
-| Значки | 45%; WE HAVE (переваги, We make delicious, Contacts) |
+| Hero: показники | 9k+ Premium Guests; 2k+ Happy Customers; 28+ Awards Won |
+| Значки | 45% на обох ширинах; WE HAVE (переваги, We make delicious, Contacts) |
 | Tasty | We have the most delicious coffee |
 | Fast | Our cafe will serve you quickly |
-| Available | Cafe will serveat the most pleasant prices |
+| Available | Our cafe serves coffee at the most pleasant prices |
 | We make: заголовок | We make / **delicious** |
-| We make: опис | Only in 2021 we have made more than 100,000 orders for you, your loved ones, all of you, and in 2022 we are ready to destroy the market |
+| We make: опис | We have already made more than 100,000 orders for you and your loved ones, and every cup is brewed with care. |
 | We make: кнопка | Cooking Process |
-| Products: заголовок | New Our / **Products** |
-| Products: опис | той самий, що в hero; на desktop його кінець випадково повторено |
+| Products: заголовок | Our New / **Products** |
+| Products: опис | Find your favourite: from a short, intense espresso to a soft, milky latte. |
 | Product: кнопка | Buy Product |
 | Events: заголовок | Our New / **Events** |
-| Events: опис | той самий, що в We make |
+| Events: опис | Special offers, tours and good company: see what is going on at Star Coffee. |
 | Event: кнопка | More |
+| Неактивні кнопки | дрібний підпис «Coming soon» під кнопкою |
 | Contacts: заголовок | Our / **Contacts** |
-| Contacts: опис | той самий, що в hero |
-| Contacts: дані | @supercoffee; +7-999-999-99-99 |
-
-Footer, 1512 px: **Main** (Buy, More), **We make** (Process), **Products** (Cappuccino, Fast, Fast), **Events** (Drinks, Eat), **Contacts** (Instagram, Number).
-Footer, 428 px: те саме, але Products (Cappuccino, Fast), Events (Buy, More).
+| Contacts: опис | Questions or ideas? Message us or give us a call. |
+| Contacts: дані | @starcoffee.demo; +1-202-555-0100 |
+| Footer | однакові посилання на обох ширинах, лише на наявні секції: Home, Advantages, We make, Products, Events, Contacts |
 
 ### Приклади Product
 
-| Порядок | Назва | Опис | Ціна | Об'єм |
-|---|---|---|---|---|
-| 1–3 | Fast | Our cafe will serve you quickly | 7,45$ (745 центів) | 330 ml |
-| 4, виділений | Cappuccino | Our cafe will serve you quickly | 7,45$ (745 центів) | 330 ml |
-
-На desktop від першої картки видно лише праві 70 px, решта за лівим краєм.
+| Порядок | Назва | Опис | Ціна | Об'єм | Зображення |
+|---|---|---|---|---|---|
+| 1 | Espresso | A short, intense shot with a caramel finish. | $2.50 (250) | 40 ml | `products/cup-white.jpg` |
+| 2 | Americano | Espresso with hot water, smooth and light. | $3.25 (325) | 330 ml | `products/cup-brown.jpg` |
+| 3 | Latte | Mild espresso with plenty of steamed milk. | $4.50 (450) | 350 ml | `products/cup-kraft.jpg` |
+| 4 | Cappuccino | Espresso with steamed milk and thick foam. | $4.00 (400) | 250 ml | `products/cup-cream.jpg` |
 
 ### Приклади Event
 
-У макеті картка має лише назву, фото й «More», без опису.
+| Порядок | Назва | Опис | Картка на 1512 px |
+|---|---|---|---|
+| 1 | Two coffees for the price of one | Bring a friend and share the second cup. | 615 × 260 |
+| 2 | Kitchen tour | See how we roast and brew. | 615 × 260 |
+| 3 | Buy three coffees, get one free | Your fourth cup is on us. | 401 × 260 |
+| 4 | Our Instagram | Follow us for new drinks and events. | 401 × 260 |
+| 5 | Why choose us? | Meet the people behind your coffee. | 401 × 260 |
 
-| Порядок | Назва | Картка на 1512 px |
-|---|---|---|
-| 1 | Two coffee for 1 price | 615 × 260 |
-| 2 | Kitchen tour | 615 × 260 |
-| 3 | Free coffee for 3 coffee | 401 × 260 |
-| 4 | Our Instagram | 401 × 260 |
-| 5 | Where are you choose us? | 401 × 260 |
+### Відмінності від макета
+
+Рішення користувача (2026-12-29). Вони мають перевагу над вимірами вище.
+
+- Ціна у форматі `$7.45`.
+- Мобільний текст не дрібніший за 14 px.
+- Відкрите мобільне меню: панель під шапкою на фоні `ink-950` з трьома посиланнями.
+- Карусель починається з першого Product, показаного повністю; є кнопки «назад» і «далі» в одному стилі.
+- Кавова рамка картки Product з'являється при наведенні й фокусі, окремого виділеного Product немає.
+- Опис Event показуємо дрібно під назвою.
+- На мобільному картки Event стоять одна під одною, без стрілки.
+- Посилання footer мають колір `gray-400` без прозорості.
+- У стаканів hero і Product вирізаємо фон; якщо вийде негарно, обрізаємо фото за колом.
 
 ## Зображення
 
-Файлів у репозиторії ще немає: тут вибір, джерело й ліцензія. Кожне фото переглянуто: символіки Starbucks немає, частка зелених пікселів не більша за 0.05 %.
+Файли лежать у `public/images/`. Кожне фото переглянуто: символіки Starbucks немає, частка зелених пікселів не більша за 0.05 %.
 
 - **Unsplash**: [Unsplash License](https://unsplash.com/license), вільне використання, зокрема комерційне, автора вказувати не обов'язково. Фото з Unsplash+ не беремо.
-- **Fluent Emoji**: [MIT License](https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE), © Microsoft Corporation. Разом із файлами треба зберегти текст ліцензії.
+- **Fluent Emoji**: [MIT License](https://github.com/microsoft/fluentui-emoji/blob/main/LICENSE), © Microsoft Corporation. Текст ліцензії: `public/images/advantages/LICENSE.txt`.
 
 | Місце | Файл у `public/images/` | Що на фото | Джерело | Автор |
 |---|---|---|---|---|
@@ -266,10 +277,10 @@ Footer, 428 px: те саме, але Products (Cappuccino, Fast), Events (Buy, 
 | Available | `advantages/available.png` | 3D-монета, у макеті гаманець | [Coin](https://github.com/microsoft/fluentui-emoji/blob/main/assets/Coin/3D/coin_3d.png) | Microsoft |
 | We make delicious | `make/interior.jpg` | стійка біля вікна, чашка | [2c80smWge9Y](https://unsplash.com/photos/cup-filled-with-coffee-frother-on-saucer-2c80smWge9Y) | Kari Shea |
 | Cooking Process | `make/process.jpg` | еспресо стікає з холдера | [Y8Lb5wB7Ym0](https://unsplash.com/photos/fresh-espresso-pouring-from-machine-into-cup-Y8Lb5wB7Ym0) | Scott K |
-| Product 1 | `products/cup-white.jpg` | білий стакан із чорною кришкою | [n8YZ00cIcB8](https://unsplash.com/photos/coffee-cup-with-black-lid-n8YZ00cIcB8) | Mockup Graphics |
-| Product 2 | `products/cup-brown.jpg` | коричневий стакан із чорною кришкою | [P4JxJuVGX5A](https://unsplash.com/photos/brown-and-black-paper-cup-P4JxJuVGX5A) | Ceyda Çiftci |
-| Product 3 | `products/cup-kraft.jpg` | крафтовий стакан із білою кришкою | [3_HqNI5GAEo](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-table-3_HqNI5GAEo) | Glen Carrie |
-| Product 4 | `products/cup-cream.jpg` | кремовий стакан на бежевому | [c1jSLqPWjQ8](https://unsplash.com/photos/a-white-coffee-cup-with-a-black-lid-c1jSLqPWjQ8) | Clair |
+| Espresso | `products/cup-white.jpg` | білий стакан із чорною кришкою | [n8YZ00cIcB8](https://unsplash.com/photos/coffee-cup-with-black-lid-n8YZ00cIcB8) | Mockup Graphics |
+| Americano | `products/cup-brown.jpg` | коричневий стакан із чорною кришкою | [P4JxJuVGX5A](https://unsplash.com/photos/brown-and-black-paper-cup-P4JxJuVGX5A) | Ceyda Çiftci |
+| Latte | `products/cup-kraft.jpg` | крафтовий стакан із білою кришкою | [3_HqNI5GAEo](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-table-3_HqNI5GAEo) | Glen Carrie |
+| Cappuccino | `products/cup-cream.jpg` | кремовий стакан на бежевому | [c1jSLqPWjQ8](https://unsplash.com/photos/a-white-coffee-cup-with-a-black-lid-c1jSLqPWjQ8) | Clair |
 | Event 1 | `events/two-coffee.jpg` | дві чашки на дерев'яному столі | [r9YeELy5TK0](https://unsplash.com/photos/two-cups-of-coffee-with-saucer-on-table-r9YeELy5TK0) | Angela Bailey |
 | Event 2 | `events/kitchen-tour.jpg` | еспресо ллється в мірну склянку | [akovy1NynUA](https://unsplash.com/photos/espresso-being-poured-into-a-glass-beaker-akovy1NynUA) | User_Pascal |
 | Event 3 | `events/free-coffee.jpg` | кава ллється в темну чашку | [_cZE9aqThds](https://unsplash.com/photos/espresso-shot-pouring-into-a-dark-cup-creating-ripples-_cZE9aqThds) | Faris Ristiansyah |
@@ -277,4 +288,4 @@ Footer, 428 px: те саме, але Products (Cappuccino, Fast), Events (Buy, 
 | Event 5 | `events/choose-us.jpg` | чашка на темному дерев'яному столі | [D4cnoNz25Qg](https://unsplash.com/photos/a-cup-of-coffee-sitting-on-top-of-a-wooden-table-D4cnoNz25Qg) | Mohammad Dadkhah |
 | Contacts | `contacts/building.jpg` | цегляний фасад із гірляндами | [f6EPF5sqGfc](https://unsplash.com/photos/strings-of-lights-hang-in-front-of-brick-building-f6EPF5sqGfc) | Alexandr Popadin |
 
-У макеті стакани в hero і картках вирізані, без фону. У підібраних фото фон є, спосіб показу вирішує користувач (задача 02, № 17). Фото Event у макеті темні, тож підібрані світліші треба затемнити, щоб білий текст читався. Іконки Instagram, телефону й стрілок малюємо як SVG у коді.
+У макеті стакани в hero і картках вирізані, без фону. У підібраних фото фон є, його вирізаємо. Фото Event у макеті темні, тож підібрані світліші треба затемнити, щоб білий текст читався. Іконки Instagram, телефону й стрілок малюємо як SVG у коді.
