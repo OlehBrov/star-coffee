@@ -8,6 +8,9 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
   // До першого виміру вважаємо, що гортати нічого.
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(true);
+  // Куди список їде зараз; null, коли він стоїть.
+  const targetRef = useRef<number | null>(null);
+  const settledTimerRef = useRef<number | undefined>(undefined);
 
   function updateEdges() {
     const list = listRef.current;
@@ -17,13 +20,25 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
     setAtEnd(list.scrollLeft + list.clientWidth >= list.scrollWidth - 1);
   }
 
+  function handleScroll() {
+    updateEdges();
+    // Подію scrollend підтримують не всі браузери, тож кінець руху визначає пауза в подіях scroll.
+    window.clearTimeout(settledTimerRef.current);
+    settledTimerRef.current = window.setTimeout(() => {
+      targetRef.current = null;
+    }, 150);
+  }
+
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
     // Перший виклик надходить одразу після observe.
     const observer = new ResizeObserver(updateEdges);
     observer.observe(list);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(settledTimerRef.current);
+    };
   }, []);
 
   /** Зсуває список на одну картку. Плавність задає CSS, тож вона зважає на системне налаштування. */
@@ -32,7 +47,12 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
     const [first, second] = list?.children ?? [];
     if (!list || !first || !second) return;
     const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    list.scrollBy({ left: direction * step });
+    // Під час руху рахуємо від його цілі, а не від поточного місця: інакше швидкі натискання губляться.
+    const from = targetRef.current ?? list.scrollLeft;
+    const end = list.scrollWidth - list.clientWidth;
+    const target = Math.min(Math.max(from + direction * step, 0), end);
+    targetRef.current = target;
+    list.scrollTo({ left: target });
   }
 
   const everythingFits = atStart && atEnd;
@@ -43,7 +63,7 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
       <ul
         ref={listRef}
         aria-labelledby="products-heading"
-        onScroll={updateEdges}
+        onScroll={handleScroll}
         className="-ml-6 flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-6 gap-9 overflow-x-auto px-6 [scrollbar-width:none] *:snap-start motion-safe:scroll-smooth max-sm:max-w-[281px] lg:-ml-1.5 lg:max-w-[939px] lg:scroll-px-0 lg:gap-[54px] lg:px-0"
       >
         {children}
