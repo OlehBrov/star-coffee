@@ -1,13 +1,7 @@
-import { expect, test, type Page } from "@playwright/test";
-import { Client } from "pg";
-
-// База спільна із сайтом: тести додають записи з id «test-…» і видаляють лише їх.
-let db: Client;
-
-async function removeTestRecords() {
-  await db.query(`DELETE FROM "Product" WHERE id LIKE 'test-%'`);
-  await db.query(`DELETE FROM "Event" WHERE id LIKE 'test-%'`);
-}
+import type { Page } from "@playwright/test";
+import { insertEvents, insertProducts } from "./catalog-records";
+import { expect, test } from "./shared-database";
+import { expectDoesNothing } from "./unavailable-button";
 
 function productCard(page: Page, name: string) {
   return page
@@ -16,29 +10,25 @@ function productCard(page: Page, name: string) {
     .filter({ has: page.getByRole("heading", { name, exact: true }) });
 }
 
-test.beforeAll(async () => {
-  db = new Client({ connectionString: process.env.DATABASE_URL_UNPOOLED });
-  await db.connect();
+test.beforeEach(async ({ sharedDatabase }) => {
+  await insertProducts(sharedDatabase, [
+    { id: "a", name: "Test Latte", displayOrder: 1002 },
+    {
+      id: "b",
+      name: "Test Espresso",
+      description: "Strong",
+      price: 305,
+      volumeMl: 40,
+      imagePath: "/images/products/cup-white.webp",
+      imageAlt: "Espresso in a white cup",
+      displayOrder: 1001,
+    },
+  ]);
+  await insertEvents(sharedDatabase, [
+    { id: "a", name: "Test Tasting", displayOrder: 1002 },
+    { id: "b", name: "Test Latte Art", displayOrder: 1001 },
+  ]);
 });
-
-test.afterAll(async () => {
-  await db.end();
-});
-
-test.beforeEach(async () => {
-  // Прибирає залишки, якщо попередній запуск перервали.
-  await removeTestRecords();
-  await db.query(`
-    INSERT INTO "Product" (id, name, description, price, "volumeMl", "imagePath", "imageAlt", "displayOrder")
-    VALUES ('test-a', 'Test Latte', 'Milky', 450, 300, '/images/products/cup-kraft.webp', 'Latte in a kraft cup', 1002),
-           ('test-b', 'Test Espresso', 'Strong', 305, 40, '/images/products/cup-white.webp', 'Espresso in a white cup', 1001)`);
-  await db.query(`
-    INSERT INTO "Event" (id, name, description, "imagePath", "imageAlt", "displayOrder")
-    VALUES ('test-a', 'Test Tasting', 'Try it', '/images/events/kitchen-tour.jpg', 'Tasting', 1002),
-           ('test-b', 'Test Latte Art', 'Draw it', '/images/events/two-coffee.jpg', 'Latte art', 1001)`);
-});
-
-test.afterEach(removeTestRecords);
 
 test("Guest sees Products and Events from the database in display order", async ({ page }) => {
   await page.goto("/");
@@ -52,12 +42,15 @@ test("Guest sees Products and Events from the database in display order", async 
   ).toHaveText(["Test Latte Art", "Test Tasting"]);
 });
 
-test("Guest sees a Product and Event change after a page refresh", async ({ page }) => {
+test("Guest sees a Product and Event change after a page refresh", async ({
+  page,
+  sharedDatabase,
+}) => {
   await page.goto("/");
   await expect(page.getByText("Test Espresso")).toBeVisible();
 
-  await db.query(`UPDATE "Product" SET name = 'Test Ristretto' WHERE id = 'test-b'`);
-  await db.query(`UPDATE "Event" SET name = 'Test Cupping' WHERE id = 'test-b'`);
+  await sharedDatabase.query(`UPDATE "Product" SET name = 'Test Ristretto' WHERE id = 'test-b'`);
+  await sharedDatabase.query(`UPDATE "Event" SET name = 'Test Cupping' WHERE id = 'test-b'`);
   await page.reload();
 
   await expect(page.getByText("Test Ristretto")).toBeVisible();
@@ -86,21 +79,11 @@ test("Guest finds Buy Product unavailable but reachable from the keyboard", asyn
   const card = productCard(page, "Test Espresso");
   const buy = card.getByRole("button", { name: "Buy Product" });
   await expect(card.getByText("Coming soon")).toBeVisible();
-  await expect(buy).toHaveAccessibleDescription("Coming soon");
-  await expect(buy).toHaveAttribute("aria-disabled", "true");
 
   // Попередній елемент у порядку Tab: кнопка сусідньої картки.
   await productCard(page, "Test Latte").getByRole("button", { name: "Buy Product" }).focus();
   await page.keyboard.press("Shift+Tab");
-  await expect(buy).toBeFocused();
-
-  // Каталог довантажується окремо й міг би змінити текст сторінки під час перевірки.
-  await expect(page.getByRole("status")).toHaveCount(0);
-  const before = await page.locator("body").innerText();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Space");
-  await expect(page).toHaveURL("/");
-  expect(await page.locator("body").innerText()).toBe(before);
+  await expectDoesNothing(buy);
 });
 
 test("Guest scrolls Products without the page scrolling sideways", async ({ page }) => {

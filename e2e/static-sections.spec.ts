@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { expectDoesNothing } from "./unavailable-button";
 
 test("Guest understands from the hero that this is a coffee shop", async ({ page }) => {
   await page.goto("/");
@@ -52,21 +53,11 @@ test("Guest reads how coffee is made and finds Cooking Process unavailable", asy
 
   const cooking = section.getByRole("button", { name: "Cooking Process" });
   await expect(section.getByText("Coming soon")).toBeVisible();
-  await expect(cooking).toHaveAccessibleDescription("Coming soon");
-  await expect(cooking).toHaveAttribute("aria-disabled", "true");
 
   // Попередній елемент у порядку Tab: «More» у hero.
   await page.getByRole("link", { name: "More", exact: true }).focus();
   await page.keyboard.press("Tab");
-  await expect(cooking).toBeFocused();
-
-  // Каталог довантажується окремо й міг би змінити текст сторінки під час перевірки.
-  await expect(page.getByRole("status")).toHaveCount(0);
-  const before = await page.locator("body").innerText();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Space");
-  await expect(page).toHaveURL("/");
-  expect(await page.locator("body").innerText()).toBe(before);
+  await expectDoesNothing(cooking);
 });
 
 for (const { reducedMotion, outcome } of [

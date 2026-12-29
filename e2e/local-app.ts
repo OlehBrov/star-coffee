@@ -16,8 +16,8 @@ type Cleanup = () => Promise<unknown>;
 
 type LocalDatabase = {
   url: string;
-  /** Виконує SQL у локальній базі, наприклад щоб додати записи. */
-  run: (sql: string) => Promise<unknown>;
+  /** Виконує одну команду SQL у локальній базі. */
+  query: (sql: string, values?: unknown[]) => Promise<unknown>;
 };
 
 type SlowDatabase = {
@@ -67,7 +67,7 @@ async function startDatabase(cleanups: Cleanup[]): Promise<LocalDatabase> {
   const server = new PGLiteSocketServer({ db, port, host: "127.0.0.1", maxConnections: 20 });
   await server.start();
   cleanups.push(() => server.stop());
-  return { url: databaseUrl(port), run: (sql) => db.exec(sql) };
+  return { url: databaseUrl(port), query: (sql, values) => db.query(sql, values) };
 }
 
 async function startSlowDatabase(

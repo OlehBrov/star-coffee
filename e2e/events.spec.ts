@@ -1,22 +1,23 @@
 import type { Page } from "@playwright/test";
-import { expect, test } from "./local-app";
+import { insertEvents, numbered } from "./catalog-records";
+import { expect, test } from "./shared-database";
+import { expectDoesNothing } from "./unavailable-button";
 
 const events = (page: Page) => page.getByRole("region", { name: "Our New Events" });
 
-const insertEvents = (count: number) => `
-  INSERT INTO "Event" (id, name, description, "imagePath", "imageAlt", "displayOrder")
-  SELECT 'local-' || n, 'Local Event ' || n, 'Description ' || n,
-         '/images/events/instagram.jpg', 'Photo ' || n, n
-  FROM generate_series(1, ${count}) AS n`;
+const eventCard = (page: Page, name: string) =>
+  events(page)
+    .getByRole("listitem")
+    .filter({ has: page.getByRole("heading", { name, exact: true }) });
 
 test("Guest learns about an Event from its image, name and description", async ({
   page,
-  startApp,
-  startDatabase,
+  sharedDatabase,
 }) => {
-  const database = await startDatabase();
-  await database.run(insertEvents(2));
-  await page.goto(await startApp(database.url));
+  await insertEvents(sharedDatabase, [
+    { id: "a", name: "Test Tasting", description: "Try every roast", imageAlt: "Tasting table" },
+  ]);
+  await page.goto("/");
 
   await expect(events(page).getByRole("heading", { level: 2 })).toHaveText("Our New Events");
   await expect(
@@ -25,11 +26,10 @@ test("Guest learns about an Event from its image, name and description", async (
     ),
   ).toBeVisible();
 
-  const card = events(page).getByRole("listitem").first();
-  await expect(card.getByRole("heading", { name: "Local Event 1" })).toBeVisible();
-  await expect(card.getByText("Description 1")).toBeVisible();
+  const card = eventCard(page, "Test Tasting");
+  await expect(card.getByText("Try every roast")).toBeVisible();
 
-  const image = card.getByRole("img", { name: "Photo 1" });
+  const image = card.getByRole("img", { name: "Tasting table" });
   await image.scrollIntoViewIfNeeded();
   await expect
     .poll(() => image.evaluate((element: HTMLImageElement) => element.naturalWidth))
@@ -38,33 +38,20 @@ test("Guest learns about an Event from its image, name and description", async (
 
 test("Guest finds an Event's More unavailable but reachable from the keyboard", async ({
   page,
-  startApp,
-  startDatabase,
+  sharedDatabase,
 }) => {
-  const database = await startDatabase();
-  await database.run(insertEvents(2));
-  await page.goto(await startApp(database.url));
+  await insertEvents(sharedDatabase, numbered("Event", 2));
+  await page.goto("/");
 
-  const [first, second] = [0, 1].map((index) => events(page).getByRole("listitem").nth(index));
-  const more = second.getByRole("button", { name: "More" });
+  const second = eventCard(page, "Test Event 2");
   await expect(second.getByText("Coming soon")).toBeVisible();
-  await expect(more).toHaveAccessibleDescription("Coming soon");
-  await expect(more).toHaveAttribute("aria-disabled", "true");
 
-  await first.getByRole("button", { name: "More" }).focus();
+  await eventCard(page, "Test Event 1").getByRole("button", { name: "More" }).focus();
   await page.keyboard.press("Tab");
-  await expect(more).toBeFocused();
-
-  // Каталог довантажується окремо й міг би змінити текст сторінки під час перевірки.
-  await expect(page.getByRole("status")).toHaveCount(0);
-  const url = page.url();
-  const before = await page.locator("body").innerText();
-  await page.keyboard.press("Enter");
-  await page.keyboard.press("Space");
-  await expect(page).toHaveURL(url);
-  expect(await page.locator("body").innerText()).toBe(before);
+  await expectDoesNothing(second.getByRole("button", { name: "More" }));
 });
 
+// Розкладка залежить від точної кількості Event, тому база локальна.
 test("Guest sees every Event within the page however many there are", async ({
   page,
   startApp,
@@ -74,8 +61,15 @@ test("Guest sees every Event within the page however many there are", async ({
   const address = await startApp(database.url);
   const { width } = page.viewportSize()!;
 
-  for (const count of [1, 3, 5, 6]) {
-    await database.run(`DELETE FROM "Event"; ${insertEvents(count)}`);
+  // П'ять Event на desktop стоять 2 + 3, як у макеті; на мобільному картки одна під одною.
+  for (const { count, desktopRows } of [
+    { count: 1, desktopRows: [1] },
+    { count: 3, desktopRows: [2, 1] },
+    { count: 5, desktopRows: [2, 3] },
+    { count: 6, desktopRows: [2, 3, 1] },
+  ]) {
+    await database.query(`DELETE FROM "Event"`);
+    await insertEvents(database, numbered("Event", count));
     await page.goto(address);
 
     const cards = events(page).getByRole("listitem");
@@ -86,16 +80,30 @@ test("Guest sees every Event within the page however many there are", async ({
         return { left, right, top, bottom };
       }),
     );
+
+    // Новий ряд починає картка, що стоїть нижче за всі попередні. Решта стоїть праворуч від сусідньої.
+    const rows: (typeof boxes)[] = [];
     for (const box of boxes) {
-      expect(box.left).toBeGreaterThanOrEqual(0);
-      expect(box.right).toBeLessThanOrEqual(width);
-    }
-    // На мобільному картки стоять одна під одною.
-    if (width < 1024) {
-      for (let index = 1; index < boxes.length; index++) {
-        expect(boxes[index].top).toBeGreaterThanOrEqual(boxes[index - 1].bottom);
+      const row = rows.at(-1);
+      if (!row || box.top >= Math.max(...row.map(({ bottom }) => bottom))) {
+        rows.push([box]);
+        continue;
       }
+      expect(box.top).toBeCloseTo(row[0].top, 0);
+      expect(box.left).toBeGreaterThanOrEqual(row.at(-1)!.right);
+      row.push(box);
     }
+    expect(rows.map((row) => row.length)).toEqual(
+      width < 1024 ? Array<number>(count).fill(1) : desktopRows,
+    );
+
+    // Кожен ряд заповнює ту саму ширину в межах екрана.
+    for (const row of rows) {
+      expect(row[0].left).toBeCloseTo(rows[0][0].left, 0);
+      expect(row.at(-1)!.right).toBeCloseTo(rows[0].at(-1)!.right, 0);
+    }
+    expect(boxes[0].left).toBeGreaterThanOrEqual(0);
+    expect(rows[0].at(-1)!.right).toBeLessThanOrEqual(width);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   }
 });
