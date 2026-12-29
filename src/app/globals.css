@@ -26,6 +26,12 @@
   --font-sans: var(--font-montserrat), sans-serif;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 /* Рамка, що майже зникає посередині. Градієнт під прозорою рамкою зберігає заокруглення. */
 @utility frame-fading {
   border: 1.4px solid transparent;
@@ -38,4 +44,20 @@
         var(--color-gray-200)
       )
       border-box;
+}
+
+/* Рамка «More» у hero: згасає до прозорого. */
+@utility frame-fading-out {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--color-ink-900), var(--color-ink-900)) padding-box,
+    linear-gradient(100deg, var(--color-gray-200), transparent) border-box,
+    linear-gradient(var(--color-ink-900), var(--color-ink-900)) border-box;
+}
+
+/* Другий, кольоровий рядок заголовків. Лише для великого тексту. */
+@utility text-accent-gradient {
+  width: fit-content;
+  background: linear-gradient(to right, var(--color-coffee-400), var(--color-coffee-500)) text;
+  color: transparent;
 }

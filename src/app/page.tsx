@@ -1,13 +1,17 @@
 import { getEvents, getProducts } from "@/catalog";
+import { Advantages } from "@/sections/advantages";
+import { Hero } from "@/sections/hero";
 import { Products } from "@/sections/products";
+import { WeMake } from "@/sections/we-make";
 
 export default async function Page() {
   const [products, events] = await Promise.all([getProducts(), getEvents()]);
 
   return (
     <main>
-      <h1>Star Coffee</h1>
-
+      <Hero />
+      <Advantages />
+      <WeMake />
       <Products products={products} />
 
       <h2 id="events">Events</h2>

@@ -4,6 +4,7 @@ import { ProductCard } from "./product-card";
 export function Products({ products }: { products: Product[] }) {
   return (
     <section
+      id="products"
       aria-labelledby="products-heading"
       className="mx-auto max-w-[1512px] px-6 py-16 lg:px-16 xl:px-[130px]"
     >
@@ -13,7 +14,7 @@ export function Products({ products }: { products: Product[] }) {
           className="shrink-0 text-[53.1px] leading-[1.095] font-extrabold tracking-[-0.03em] lg:min-w-[392px] lg:text-[80px]"
         >
           <span className="block">Our New</span>{" "}
-          <span className="block w-fit bg-linear-to-r from-coffee-400 to-coffee-500 bg-clip-text text-transparent">
+          <span className="block text-accent-gradient">
             Products
           </span>
         </h2>

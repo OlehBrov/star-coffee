@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Star Coffee" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html lang="en" data-scroll-behavior="smooth" className={montserrat.variable}>
       <body className="bg-ink-900 font-sans text-white">{children}</body>
     </html>
   );
