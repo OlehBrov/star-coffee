@@ -30,6 +30,11 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
     }, 150);
   }
 
+  /** Далі список рухає сам Guest, тож наступне натискання рахує від поточного місця. */
+  function forgetTarget() {
+    targetRef.current = null;
+  }
+
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -65,6 +70,13 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
         ref={listRef}
         aria-labelledby="products-heading"
         onScroll={handleScroll}
+        onPointerDown={forgetTarget}
+        // Фокус із клавіатури сам прокручує список до картки.
+        onFocus={forgetTarget}
+        // Вертикальне колесо гортає сторінку, а не список.
+        onWheel={(event) => {
+          if (event.deltaX !== 0) forgetTarget();
+        }}
         className="-ml-6 flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-6 gap-9 overflow-x-auto px-6 [scrollbar-width:none] *:snap-start motion-safe:scroll-smooth max-sm:max-w-[281px] lg:-ml-1.5 lg:max-w-[939px] lg:scroll-px-0 lg:gap-[54px] lg:px-0"
       >
         {children}
