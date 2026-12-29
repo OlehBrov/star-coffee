@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id           String @id @default(uuid())
+  name         String
+  description  String
+  /// Ціна в найменших одиницях валюти. CHECK > 0 задано в міграції.
+  price        Int
+  /// Об'єм у мілілітрах. CHECK > 0 задано в міграції.
+  volumeMl     Int
+  /// Шлях до зображення в проєкті.
+  imagePath    String
+  imageAlt     String
+  displayOrder Int
+}
+
+model Event {
+  id           String @id @default(uuid())
+  name         String
+  description  String
+  /// Шлях до зображення в проєкті.
+  imagePath    String
+  imageAlt     String
+  displayOrder Int
+}

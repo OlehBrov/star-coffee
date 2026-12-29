@@ -1,0 +1,27 @@
+# залежності
+node_modules/
+
+# збірка
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# згенерований Prisma Client
+/src/generated/
+
+# секрети
+.env
+.env.*
+!.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+
+# інше
+.DS_Store
+*.log
+.neon
