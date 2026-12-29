@@ -1,13 +1,12 @@
-import { getEvents, getProducts } from "@/catalog";
+import { getEvents } from "@/catalog";
 import { Advantages } from "@/sections/advantages";
+import { FromCatalog } from "@/sections/from-catalog";
 import { Header } from "@/sections/header";
 import { Hero } from "@/sections/hero";
 import { Products } from "@/sections/products";
 import { WeMake } from "@/sections/we-make";
 
-export default async function Page() {
-  const [products, events] = await Promise.all([getProducts(), getEvents()]);
-
+export default function Page() {
   return (
     <>
       <Header />
@@ -15,14 +14,23 @@ export default async function Page() {
         <Hero />
         <Advantages />
         <WeMake />
-        <Products products={products} />
+        <Products />
 
         <h2 id="events">Events</h2>
-        <ul aria-labelledby="events">
-          {events.map((event) => (
-            <li key={event.id}>{event.name}</li>
-          ))}
-        </ul>
+        <FromCatalog
+          load={getEvents}
+          loadingMessage="Loading events…"
+          emptyMessage="There are no events yet. Please check back soon."
+          errorMessage="We couldn't load our events. Please try again later."
+        >
+          {(events) => (
+            <ul aria-labelledby="events">
+              {events.map((event) => (
+                <li key={event.id}>{event.name}</li>
+              ))}
+            </ul>
+          )}
+        </FromCatalog>
       </main>
     </>
   );

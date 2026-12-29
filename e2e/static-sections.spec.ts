@@ -60,6 +60,8 @@ test("Guest reads how coffee is made and finds Cooking Process unavailable", asy
   await page.keyboard.press("Tab");
   await expect(cooking).toBeFocused();
 
+  // Каталог довантажується окремо й міг би змінити текст сторінки під час перевірки.
+  await expect(page.getByRole("status")).toHaveCount(0);
   const before = await page.locator("body").innerText();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Space");

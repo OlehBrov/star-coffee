@@ -12,7 +12,12 @@ export function getDatabase(): PrismaClient {
       throw new Error("DATABASE_URL is not set");
     }
     globalForDatabase.database = new PrismaClient({
-      adapter: new PrismaPg({ connectionString }),
+      adapter: new PrismaPg({
+        connectionString,
+        // Без обмежень pg чекає вічно. Першого вистачає, щоб прокинулася база Neon.
+        connectionTimeoutMillis: 10_000,
+        query_timeout: 5_000,
+      }),
     });
   }
   return globalForDatabase.database;

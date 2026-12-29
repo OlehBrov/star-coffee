@@ -94,6 +94,8 @@ test("Guest finds Buy Product unavailable but reachable from the keyboard", asyn
   await page.keyboard.press("Shift+Tab");
   await expect(buy).toBeFocused();
 
+  // Каталог довантажується окремо й міг би змінити текст сторінки під час перевірки.
+  await expect(page.getByRole("status")).toHaveCount(0);
   const before = await page.locator("body").innerText();
   await page.keyboard.press("Enter");
   await page.keyboard.press("Space");

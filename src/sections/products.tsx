@@ -1,8 +1,9 @@
-import type { Product } from "@/catalog";
+import { getProducts } from "@/catalog";
+import { FromCatalog } from "./from-catalog";
 import { ProductCard } from "./product-card";
 import { ProductsCarousel } from "./products-carousel";
 
-export function Products({ products }: { products: Product[] }) {
+export function Products() {
   return (
     <section
       id="products"
@@ -24,11 +25,21 @@ export function Products({ products }: { products: Product[] }) {
         </p>
       </div>
 
-      <ProductsCarousel>
-        {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </ProductsCarousel>
+      <FromCatalog
+        load={getProducts}
+        loadingMessage="Loading products…"
+        loadingClassName="min-h-[409px] lg:min-h-[586px]"
+        emptyMessage="There are no products yet. Please check back soon."
+        errorMessage="We couldn't load our products. Please try again later."
+      >
+        {(products) => (
+          <ProductsCarousel>
+            {products.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </ProductsCarousel>
+        )}
+      </FromCatalog>
     </section>
   );
 }
