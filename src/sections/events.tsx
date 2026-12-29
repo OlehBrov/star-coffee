@@ -1,4 +1,5 @@
 import { getEvents } from "@/catalog";
+import { SectionHeading } from "@/ui/section-heading";
 import { Waves } from "@/ui/waves";
 import { EventCard } from "./event-card";
 import { FromCatalog } from "./from-catalog";
@@ -14,13 +15,12 @@ export function Events() {
       <div className="mx-auto max-w-[1512px] px-6 py-9 lg:px-16 xl:px-[130px]">
         {/* Заголовок праворуч, опис ліворуч від нього; на мобільному обидва зсунуті вправо. */}
         <div className="ml-auto flex w-[304px] max-w-full flex-col gap-9 lg:w-auto lg:flex-row-reverse lg:items-center lg:gap-[72px]">
-          <h2
+          <SectionHeading
             id="events-heading"
-            className="shrink-0 text-[53.1px] leading-[1.095] font-extrabold tracking-[-0.03em] lg:min-w-[366px] lg:text-[80px]"
-          >
-            <span className="block">Our New</span>{" "}
-            <span className="block text-accent-gradient">Events</span>
-          </h2>
+            firstLine="Our New"
+            accentLine="Events"
+            className="shrink-0 text-[53.1px] lg:min-w-[366px]"
+          />
           <p className="max-w-[289px] text-sm leading-[1.635] tracking-[-0.02em] text-gray-200 lg:max-w-[457px] lg:text-xl">
             Special offers, tours and good company: see what is going on at Star Coffee.
           </p>

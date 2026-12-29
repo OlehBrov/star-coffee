@@ -2,6 +2,7 @@ import Image from "next/image";
 import { contactDetails } from "@/contact-details";
 import { WeHaveBadge } from "@/ui/badge";
 import { InstagramIcon, PhoneIcon } from "@/ui/contact-icons";
+import { SectionHeading } from "@/ui/section-heading";
 import { Waves } from "@/ui/waves";
 
 export function Contacts() {
@@ -16,13 +17,12 @@ export function Contacts() {
 
       <div className="mx-auto flex max-w-[1512px] flex-col px-6 pt-7 pb-[65px] lg:flex-row lg:justify-between lg:gap-12 lg:px-16 lg:pt-[113px] lg:pb-[135px] xl:pr-[173px] xl:pl-[130px]">
         <div>
-          <h2
+          <SectionHeading
             id="contacts-heading"
-            className="text-5xl leading-[1.095] font-extrabold tracking-[-0.03em] lg:text-[80px]"
-          >
-            <span className="block">Our</span>{" "}
-            <span className="block text-accent-gradient">Contacts</span>
-          </h2>
+            firstLine="Our"
+            accentLine="Contacts"
+            className="text-5xl"
+          />
           <p className="mt-9 max-w-[320px] text-sm leading-[1.635] tracking-[-0.02em] text-gray-200 lg:mt-[52px] lg:ml-1 lg:max-w-[387px] lg:text-xl">
             Questions or ideas? Message us or give us a call.
           </p>

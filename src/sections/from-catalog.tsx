@@ -1,25 +1,25 @@
 import { unstable_rethrow } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
 
-type Props<Item> = {
-  load: () => Promise<Item[]>;
+type Props<CatalogRecord> = {
+  load: () => Promise<CatalogRecord[]>;
   loadingMessage: string;
   /** Висота майбутніх карток: без неї решта сторінки зсунеться, коли вони з'являться. */
   loadingClassName?: string;
   emptyMessage: string;
   errorMessage: string;
-  children: (items: Item[]) => ReactNode;
+  children: (records: CatalogRecord[]) => ReactNode;
 };
 
 /**
  * Записи каталогу або повідомлення замість них. Решта сторінки на каталог не чекає,
  * а його помилка лишається в межах своєї секції.
  */
-export function FromCatalog<Item>({
+export function FromCatalog<CatalogRecord>({
   loadingMessage,
   loadingClassName = "",
-  ...records
-}: Props<Item>) {
+  ...content
+}: Props<CatalogRecord>) {
   return (
     <Suspense
       fallback={
@@ -28,27 +28,27 @@ export function FromCatalog<Item>({
         </Message>
       }
     >
-      <Records {...records} />
+      <Records {...content} />
     </Suspense>
   );
 }
 
-async function Records<Item>({
+async function Records<CatalogRecord>({
   load,
   emptyMessage,
   errorMessage,
   children,
-}: Pick<Props<Item>, "load" | "emptyMessage" | "errorMessage" | "children">) {
-  let items: Item[];
+}: Pick<Props<CatalogRecord>, "load" | "emptyMessage" | "errorMessage" | "children">) {
+  let records: CatalogRecord[];
   try {
-    items = await load();
+    records = await load();
   } catch (error) {
     // Next.js має власні винятки, наприклад для рендерингу під час запиту.
     unstable_rethrow(error);
     console.error("Catalog is unavailable:", error);
     return <Message role="alert">{errorMessage}</Message>;
   }
-  return items.length > 0 ? children(items) : <Message>{emptyMessage}</Message>;
+  return records.length > 0 ? children(records) : <Message>{emptyMessage}</Message>;
 }
 
 function Message({

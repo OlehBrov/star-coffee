@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { WeHaveBadge } from "@/ui/badge";
 import { ComingSoonButton } from "@/ui/coming-soon-button";
+import { SectionHeading } from "@/ui/section-heading";
 import { Waves } from "@/ui/waves";
 
 export function WeMake() {
@@ -27,13 +28,12 @@ export function WeMake() {
         </div>
 
         <div className="mt-[61px] lg:mt-[30px]">
-          <h2
+          <SectionHeading
             id="we-make-heading"
-            className="text-5xl leading-[1.095] font-extrabold tracking-[-0.03em] lg:text-[80px]"
-          >
-            <span className="block whitespace-nowrap">We make</span>{" "}
-            <span className="block text-accent-gradient">delicious</span>
-          </h2>
+            firstLine="We make"
+            accentLine="delicious"
+            className="text-5xl"
+          />
           <p className="mt-9 max-w-[319px] text-sm leading-[1.635] tracking-[-0.02em] text-gray-200 lg:mt-12 lg:max-w-none lg:text-xl">
             We have already made more than 100,000 orders for you and your loved ones, and every cup
             is brewed with care.
