@@ -57,6 +57,9 @@ test("Guest pages to the last Product and back from the keyboard", async ({ page
 });
 
 test("Guest reaches the last Product by tabbing through the cards", async ({ page }) => {
+  // Фокус ставить кнопку посередині екрана, і верх картки не вміщується на звичайній висоті.
+  // Тут важлива лише горизонтальна прокрутка списку, тож екран вищий.
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 1400 });
   await page.goto("/");
   const buttons = list(page).getByRole("button", { name: "Buy Product" });
   await buttons.first().focus();

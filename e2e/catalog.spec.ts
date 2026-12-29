@@ -34,8 +34,8 @@ test.beforeEach(async () => {
            ('test-b', 'Test Espresso', 'Strong', 305, 40, '/images/products/cup-white.webp', 'Espresso in a white cup', 1001)`);
   await db.query(`
     INSERT INTO "Event" (id, name, description, "imagePath", "imageAlt", "displayOrder")
-    VALUES ('test-a', 'Test Tasting', 'Try it', '/tasting.jpg', 'Tasting', 1002),
-           ('test-b', 'Test Latte Art', 'Draw it', '/art.jpg', 'Latte art', 1001)`);
+    VALUES ('test-a', 'Test Tasting', 'Try it', '/images/events/kitchen-tour.jpg', 'Tasting', 1002),
+           ('test-b', 'Test Latte Art', 'Draw it', '/images/events/two-coffee.jpg', 'Latte art', 1001)`);
 });
 
 test.afterEach(removeTestRecords);
@@ -48,7 +48,7 @@ test("Guest sees Products and Events from the database in display order", async 
     page.getByRole("list", { name: "Products" }).getByRole("heading").filter(testRecords),
   ).toHaveText(["Test Espresso", "Test Latte"]);
   await expect(
-    page.getByRole("list", { name: "Events" }).getByRole("listitem").filter(testRecords),
+    page.getByRole("list", { name: "Events" }).getByRole("heading").filter(testRecords),
   ).toHaveText(["Test Latte Art", "Test Tasting"]);
 });
 

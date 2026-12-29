@@ -2,8 +2,7 @@ import "../load-env";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../src/generated/prisma/client";
 
-// Приклади Product із docs/DESIGN.md.
-// Event тимчасові: приклади з макета з'являться в задачі 08, файлів зображень ще немає.
+// Приклади Product і Event із docs/DESIGN.md.
 // Сталі id не дають повторному запуску створити дублікати.
 const products = [
   {
@@ -50,20 +49,44 @@ const products = [
 
 const events = [
   {
-    id: "demo-event-tasting",
-    name: "Coffee Tasting",
-    description: "Compare beans from three regions with our barista.",
-    imagePath: "/images/events/tasting.jpg",
-    imageAlt: "Cups prepared for a coffee tasting",
+    id: "demo-event-two-coffee",
+    name: "Two coffees for the price of one",
+    description: "Bring a friend and share the second cup.",
+    imagePath: "/images/events/two-coffee.jpg",
+    imageAlt: "Two cups of latte on a wooden table",
     displayOrder: 1,
   },
   {
-    id: "demo-event-latte-art",
-    name: "Latte Art Workshop",
-    description: "Learn to pour your first heart and rosetta.",
-    imagePath: "/images/events/latte-art.jpg",
-    imageAlt: "Barista pouring latte art",
+    id: "demo-event-kitchen-tour",
+    name: "Kitchen tour",
+    description: "See how we roast and brew.",
+    imagePath: "/images/events/kitchen-tour.jpg",
+    imageAlt: "Espresso pouring into a measuring glass",
     displayOrder: 2,
+  },
+  {
+    id: "demo-event-free-coffee",
+    name: "Buy three coffees, get one free",
+    description: "Your fourth cup is on us.",
+    imagePath: "/images/events/free-coffee.jpg",
+    imageAlt: "Coffee pouring into a dark cup",
+    displayOrder: 3,
+  },
+  {
+    id: "demo-event-instagram",
+    name: "Our Instagram",
+    description: "Follow us for new drinks and events.",
+    imagePath: "/images/events/instagram.jpg",
+    imageAlt: "Person photographing a cup of coffee with a phone",
+    displayOrder: 4,
+  },
+  {
+    id: "demo-event-choose-us",
+    name: "Why choose us?",
+    description: "Meet the people behind your coffee.",
+    imagePath: "/images/events/choose-us.jpg",
+    imageAlt: "Cup of latte on a dark wooden table",
+    displayOrder: 5,
   },
 ];
 
