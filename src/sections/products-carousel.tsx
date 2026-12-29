@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from "react";
 import { ArrowIcon, arrowFrame } from "@/ui/arrow";
 
 /** Список карток Product, який гортається свайпом, кнопками й з клавіатури. Картки рендерить сервер. */
@@ -11,6 +11,8 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
   const [atEnd, setAtEnd] = useState(true);
   // Куди список їде зараз; null, коли він стоїть.
   const targetRef = useRef<number | null>(null);
+  // Елемент списку, що отримав фокус, доки ми не переконалися, що його видно.
+  const focusedRef = useRef<HTMLElement | null>(null);
   const settledTimerRef = useRef<number | undefined>(undefined);
 
   function updateEdges() {
@@ -23,16 +25,42 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
 
   function handleScroll() {
     updateEdges();
+    waitUntilSettled();
+  }
+
+  function waitUntilSettled() {
     // Подію scrollend підтримують не всі браузери, тож кінець руху визначає пауза в подіях scroll.
     window.clearTimeout(settledTimerRef.current);
     settledTimerRef.current = window.setTimeout(() => {
       targetRef.current = null;
+      showFocused();
     }, 150);
   }
 
+  /** Chromium інколи губить прокрутку до фокуса, якщо Tab натиснуто наприкінці попередньої. */
+  function showFocused() {
+    const list = listRef.current;
+    const focused = focusedRef.current;
+    focusedRef.current = null;
+    const card = focused?.closest("li");
+    if (!list || !card || document.activeElement !== focused) return;
+    const view = list.getBoundingClientRect();
+    const { left, right } = focused!.getBoundingClientRect();
+    if (left < view.left) list.scrollBy({ left: card.getBoundingClientRect().left - view.left });
+    if (right > view.right) list.scrollBy({ left: card.getBoundingClientRect().right - view.right });
+  }
+
+  function handleFocus(event: FocusEvent<HTMLElement>) {
+    // Фокус із клавіатури сам прокручує список до картки.
+    letGuestScroll();
+    focusedRef.current = event.target;
+    waitUntilSettled();
+  }
+
   /** Далі список рухає сам Guest, тож наступне натискання рахує від поточного місця. */
-  function forgetTarget() {
+  function letGuestScroll() {
     targetRef.current = null;
+    focusedRef.current = null;
   }
 
   useEffect(() => {
@@ -58,6 +86,7 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
     const end = list.scrollWidth - list.clientWidth;
     const target = Math.min(Math.max(from + direction * step, 0), end);
     targetRef.current = target;
+    focusedRef.current = null;
     list.scrollTo({ left: target });
   }
 
@@ -70,12 +99,11 @@ export function ProductsCarousel({ children }: { children: ReactNode }) {
         ref={listRef}
         aria-labelledby="products-heading"
         onScroll={handleScroll}
-        onPointerDown={forgetTarget}
-        // Фокус із клавіатури сам прокручує список до картки.
-        onFocus={forgetTarget}
+        onPointerDown={letGuestScroll}
+        onFocus={handleFocus}
         // Вертикальне колесо гортає сторінку, а не список.
         onWheel={(event) => {
-          if (event.deltaX !== 0) forgetTarget();
+          if (event.deltaX !== 0) letGuestScroll();
         }}
         className="-ml-6 flex min-w-0 flex-1 snap-x snap-mandatory scroll-px-6 gap-9 overflow-x-auto px-6 [scrollbar-width:none] *:snap-start motion-safe:scroll-smooth max-sm:max-w-[281px] lg:-ml-1.5 lg:max-w-[939px] lg:scroll-px-0 lg:gap-[54px] lg:px-0"
       >
