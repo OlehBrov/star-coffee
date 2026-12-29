@@ -14,7 +14,7 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-24 right-0 size-[300px] rounded-full bg-coffee-900 blur-[100px] lg:top-40 lg:right-[12%] lg:size-[400px]" />
         <div className="absolute top-20 left-[35%] size-[200px] rounded-full bg-gray-200/12 blur-[100px]" />
-        <Waves className="top-44 left-0 h-[180px] w-full opacity-60 lg:top-[330px] lg:left-[64%] lg:h-[300px] lg:w-[36%] xl:left-[42%] xl:w-[58%]" />
+        <Waves className="top-44 left-0 h-[180px] w-full opacity-60 lg:top-[330px] lg:left-[64%] lg:h-[300px] lg:w-[36%] lg:mask-l-from-80% xl:left-[42%] xl:w-[58%]" />
       </div>
 
       {/* Верхній відступ враховує місце для шапки. */}

@@ -10,7 +10,7 @@ export function Contacts() {
   return (
     <section id="contacts" aria-labelledby="contacts-heading" className="relative isolate">
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-10 right-[8%] size-[200px] rounded-full bg-coffee-900 blur-[100px] lg:top-[150px] lg:size-[400px]" />
+        <div className="absolute top-[140px] right-[8%] size-[200px] rounded-full bg-coffee-900 blur-[100px] lg:top-[150px] lg:size-[400px]" />
         <Waves className="top-[110px] left-0 h-[120px] w-full opacity-60 lg:top-[260px] lg:left-[44%] lg:h-[280px] lg:w-[56%] lg:mask-l-from-80%" />
       </div>
 

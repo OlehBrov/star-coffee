@@ -7,7 +7,7 @@ export function Events() {
   return (
     <section id="events" aria-labelledby="events-heading" className="relative isolate">
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-10 left-[5%] size-[200px] rounded-full bg-coffee-900 blur-[100px] lg:size-[400px]" />
+        <div className="absolute top-[140px] left-[5%] size-[200px] rounded-full bg-coffee-900 blur-[100px] lg:top-[180px] lg:size-[400px]" />
         <Waves className="top-10 left-0 h-[120px] w-1/5 opacity-60 mask-r-from-80% max-[427px]:hidden lg:max-xl:hidden lg:top-[60px] lg:h-[220px] lg:w-[30%]" />
       </div>
 
