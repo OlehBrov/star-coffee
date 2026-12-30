@@ -1,6 +1,6 @@
 # Spec: перша сторінка (етап 1)
 
-Status: ready-for-agent
+Status: done
 Погодження користувачем: погоджено 2026-12-29.
 
 Джерела: `docs/PRD.md` (етап 1), `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `GLOSSARY.md`.
